@@ -1,42 +1,91 @@
 # pjh-commit-style
 
-Commit message style skill for pjh456's repos. English only, no
-scope, standard conventional types, type-family body templates,
-mandatory bodies, changelog-generator compatible. The rules live in
-[SKILL.md](SKILL.md).
+Agent skill that writes commit messages in pjh456's style: English-only imperative subject under 50 characters, no scope, the standard 11 conventional types, and a mandatory body wrapped at 72 columns that follows the template for the commit's type. Full rules in [SKILL.md](SKILL.md); the body templates and their examples in [references/templates.md](references/templates.md).
 
-## Install (any machine)
+## Install
 
 ```sh
 npx skills add pjh456/pjh-commit-style -g
 ```
 
-`-g` lands the skill in `~/.agents/skills/pjh-commit-style`, the
-universal skills directory the agents here scan. The repo is
-private, so the machine needs GitHub git credentials (`gh auth
-login`, then `gh auth setup-git`).
+`-g` lands the skill in `~/.agents/skills/pjh-commit-style`, the directory the agents on these machines scan. The repo is private, so the machine needs GitHub credentials first: `gh auth login`, then `gh auth setup-git`. Update later with `npx skills update`.
 
-Update: `npx skills update`.
+## Examples
 
-## Verify
+One per template family. The output is a single code block with the message and nothing else.
 
-Stage anything in any repo and ask the agent for a commit message.
-It should come out as `<type>: <subject>`, blank line, labeled body
-(Motivation/Design for feat, Problem/Root cause/Fix for fix),
-English, no scope, wrapped at 72.
+feat — Motivation, Design, optional Alternatives:
 
-## Provenance
+```
+feat: add JSON path lookup with typed errors
 
-Distilled from ~6400 commits across 49 repos (2024-01 → 2026-12),
-plus three external skills: Skillproofdev/commit-discipline (process
-discipline), Xiaotong-Yang/structured-git-commit-skill (spec
-skeleton), missuo/ship (workflow).
+Motivation: callers had no way to tell an absent path from a
+wrong-typed one; both collapsed into None and silently fell back
+to defaults.
 
-Key rulings (pjh456, 2026-12):
+Design: find() returns Result<Value, LookupError>, where
+LookupError distinguishes NotFound from TypeMismatch and carries
+the failing segment. The existing get() stays as an Option facade
+for call sites that do not care about the distinction.
+```
 
-- no scope, ever
-- all-English messages regardless of repo language
-- standard 11 types, `bench` folded into `chore`
-- body mandatory on every commit — no single-line commits
-- body templates by type family, 72-col hard wrap, no bullets
-- OxideJS-era dense jargon prose is explicitly deprecated
+fix — Problem, Root cause, Fix, optional Impact:
+
+```
+fix: gc-root the lexical environment mirror
+
+Problem: block function names leaked into the caller's lexical
+environment through direct eval, colliding with the caller's
+existing const bindings.
+
+Root cause: the mirror shared the caller's binding table instead of
+snapshotting it, so leaked names resolved against the wrong scope.
+
+Fix: snapshot leaked block function names into the mirror and
+register them as GC roots, so they survive until eval returns.
+```
+
+refactor / perf — Motivation, Change, Numbers for perf:
+
+```
+perf: load vocab shards concurrently at startup
+
+Motivation: cold start read 12 vocab shards one file at a time and
+spent 1.9s in load_vocabs before the first token; every CLI
+invocation paid for it.
+
+Change: shard loads run on a fixed pool of 8 workers behind a
+single cache; parse order and results are unchanged.
+
+Numbers: cold start 1.9s → 0.4s on a 16G host with 12 shards.
+```
+
+plain family (docs / test / chore / ci / build / revert) — one short paragraph:
+
+```
+chore: cap test and build parallelism at 8
+
+Unbounded fan-out peaked at 14G resident during full test262 runs
+and got OOM-killed on 16G hosts. Pin the pool at 8: full runs now
+finish instead of dying; single-crate runs are unaffected.
+```
+
+breaking change — `!` after the type and the footer, both required:
+
+```
+feat!: return typed errors from JSON path lookup
+
+Motivation: callers had no way to tell an absent path from a
+wrong-typed one; both collapsed into None and silently fell back
+to defaults.
+
+Design: route lookups through find, which returns LookupError
+distinguishing NotFound from TypeMismatch and carrying the
+failing segment. The Option facade stays only where the
+distinction is irrelevant.
+
+BREAKING CHANGE: get_object and get_array now return
+Result<Value, LookupError> instead of Option<Value>; absent paths
+yield Err(NotFound) rather than None. Migrate by matching on
+LookupError or using find.
+```
