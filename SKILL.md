@@ -43,6 +43,10 @@ gets the same treatment.
 10. Output contract: deliver the message only, in one code block, no
     preamble, no postscript. Never run `git commit` / `git push` unless
     explicitly asked.
+11. Version bumps ride alone: one commit, `build: bump version to X.Y.Z`,
+    body listing what ships. Never bump inside a feature/fix commit and
+    never mix other changes into the bump. Number by semver — breaking
+    major, feat minor, fix patch — unless repo release tooling decides.
 
 ## Types
 
@@ -61,6 +65,9 @@ gets the same treatment.
 | `revert` | revert a commit |
 
 Version bumps have a fixed phrasing: `build: bump version to 0.2.0`.
+
+Reverts keep the original subject: `revert: <original subject>` plus a
+`This reverts commit <sha>.` footer.
 
 ## Body templates
 
