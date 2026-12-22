@@ -28,9 +28,10 @@ repo gets the same treatment.
 6. No trailers: no Co-Authored-By, no Generated-with.
 7. Body: **mandatory on every commit** (templates below). Trivial
    diffs get a short one-or-two-sentence body — present, not padded.
-   72-column hard wrap. Plain English — expand internal shorthand on first use,
-   max three internal terms per sentence. Reader assumption: someone
-   joining the repo in six months, who knows none of your jargon.
+   72-column hard wrap. Plain English — expand internal shorthand on
+   first use, max three internal terms per sentence. Reader
+   assumption: someone joining the repo in six months, who knows
+   none of your jargon.
 8. Multi-concern diff → propose the split first (which files go in
    which commit, each with a draft subject), don't write one umbrella
    message.
@@ -126,7 +127,7 @@ header chain, so doctest stringification failed to compile. Add
 the direct include; no behavior change.
 ```
 
-fix with body:
+fix example, full template:
 
 ```
 fix: gc-root the lexical environment mirror
@@ -142,7 +143,7 @@ Fix: snapshot leaked block function names into the mirror and
 register them as GC roots, so they survive until eval returns.
 ```
 
-feat with body:
+feat example, full template:
 
 ```
 feat: add JSON path lookup with typed errors
@@ -162,15 +163,13 @@ Breaking change:
 ```
 feat!: return typed errors from JSON path lookup
 
-Problem: get returned None both for absent paths and for type
-mismatches, so callers could not distinguish a missing key from a
-wrong-typed one.
+Motivation: callers had no way to tell an absent path from a
+wrong-typed one; both collapsed into None and silently fell back
+to defaults.
 
-Root cause: the lookup path collapsed NotFound and TypeMismatch
-into a single Option, discarding the failing segment.
-
-Fix: route lookups through find, which returns LookupError with
-the offending segment; keep the Option facade only where the
+Design: route lookups through find, which returns LookupError
+distinguishing NotFound from TypeMismatch and carrying the
+failing segment. The Option facade stays only where the
 distinction is irrelevant.
 
 BREAKING CHANGE: get_object and get_array now return
