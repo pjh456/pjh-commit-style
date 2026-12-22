@@ -1,14 +1,24 @@
 # pjh-commit-style
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 Agent skill that writes commit messages in pjh456's style: English-only imperative subject under 50 characters, no scope, the standard 11 conventional types, and a mandatory body wrapped at 72 columns that follows the template for the commit's type. Full rules in [SKILL.md](SKILL.md); the body templates and their examples in [references/templates.md](references/templates.md).
 
 ## Install
+
+Current directory:
+
+```sh
+npx skills add pjh456/pjh-commit-style
+```
+
+Global, via `-g`:
 
 ```sh
 npx skills add pjh456/pjh-commit-style -g
 ```
 
-`-g` lands the skill in `~/.agents/skills/pjh-commit-style`, the directory the agents on these machines scan. The repo is private, so the machine needs GitHub credentials first: `gh auth login`, then `gh auth setup-git`. Update later with `npx skills update`.
+Update later with `npx skills update`.
 
 ## Examples
 
