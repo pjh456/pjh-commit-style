@@ -7,25 +7,16 @@ mandatory bodies, changelog-generator compatible. The rules live in
 
 ## Install (any machine)
 
-Agent harnesses scan `~/.agents/skills/<name>/SKILL.md`. Clone
-straight into that directory:
-
 ```sh
-git clone https://github.com/pjh456/pjh-commit-style \
-  ~/.agents/skills/pjh-commit-style
+npx skills add pjh456/pjh-commit-style -g
 ```
 
-Already cloned it somewhere else? Symlink instead:
+`-g` lands the skill in `~/.agents/skills/pjh-commit-style`, the
+universal skills directory the agents here scan. The repo is
+private, so the machine needs GitHub git credentials (`gh auth
+login`, then `gh auth setup-git`).
 
-```sh
-ln -s ~/src/pjh-commit-style ~/.agents/skills/pjh-commit-style
-```
-
-Update after editing elsewhere:
-
-```sh
-git -C ~/.agents/skills/pjh-commit-style pull
-```
+Update: `npx skills update`.
 
 ## Verify
 
@@ -41,7 +32,7 @@ plus three external skills: Skillproofdev/commit-discipline (process
 discipline), Xiaotong-Yang/structured-git-commit-skill (spec
 skeleton), missuo/ship (workflow).
 
-Key rulings (pj456, 2026-12):
+Key rulings (pjh456, 2026-12):
 
 - no scope, ever
 - all-English messages regardless of repo language
