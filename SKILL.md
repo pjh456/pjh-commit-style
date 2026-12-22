@@ -5,104 +5,75 @@ description: Write commit messages in pjh456's style — English only, no scope,
 
 # pjh-commit-style
 
-Personal commit message style. Hard rules first, then the type table.
-Body templates and worked examples live in
-[references/templates.md](references/templates.md) — read that file
-before drafting a body. The format overrides repo habits: every repo
-gets the same treatment.
+Personal commit message style. Read only the reference for the selected
+type; do not load every reference.
 
 ## Hard rules
 
 1. Read the full staged diff (`git diff --cached`) before writing one
-   word. Never write from filenames or memory — filenames say where,
-   not what or why. Nothing staged → say so.
-2. `<type>: <subject>` + blank line + body + blank line + optional
-   footers. **No scope, ever.**
-3. type: the standard 11 only (table below). Self-invented prefixes are
-   banned — benchmark/baseline work goes to `chore` with the numbers in
-   the body; no filename pseudo-prefixes (`install.sh: ...` is dead).
-4. Subject: English, imperative (add, not added/adding), lowercase
-   after the colon except proper nouns and code identifiers, ≤50
-   characters including the type prefix, no trailing period. Use a
-   concrete verb + object; add purpose or result when it fits within
-   the limit.
-5. Banned vague words: update / improve / misc / wip / various changes /
-   fix bug / address feedback. Land on a concrete object
-   (`update deps` → `bump axios 1.6 to 1.7`).
-6. Footers: no attribution trailers (Co-Authored-By, Signed-off-by,
-   Generated-with). Only allowed footers are `BREAKING CHANGE:` (last)
-   and, on reverts, `This reverts commit <sha>.`.
-7. Body: **mandatory on every commit** (templates in
-   references/templates.md). Trivial diffs get a short
-   one-or-two-sentence plain paragraph, even for feat/fix. 72-column
-   hard wrap. Plain English — expand abbreviations and internal
-   shorthand on first use. Reader assumption: someone who knows the
-   language and domain but not the internal shorthand, ticket names,
-   or project-specific names from this change.
-8. Multi-concern diff → propose the split first (which files go in
-   which commit, each with a draft subject), don't write one umbrella
-   message.
-9. Faithful to the diff: every logical change accounted for in subject
-   or body; nothing invented; guesses become questions to the user.
-10. Output contract: when the diff is a single concern and fully
-    understood, deliver the message only, in one code block, no
-    preamble, no postscript. If nothing is staged, the diff has
-    multiple concerns, or a guess is needed, skip the message and
-    output only the split proposal or questions. In review mode,
-    report rule violations and a corrected draft. Never run
-    `git commit` / `git push` unless explicitly asked.
-11. Version bumps ride alone: one commit, `build: bump version to X.Y.Z`,
-    body listing what ships. Never bump inside a feature/fix commit and
-    never mix other changes into the bump. Number by semver — breaking
-    major, feat minor, fix patch — unless repo release tooling decides;
-    for pre-1.0 versions follow repo convention or tooling. Tooling that
-    generates its own release commits (release-please, for example) is
-    exempt from the manual bump rule.
+   word. Never draft from filenames or memory. Nothing staged → say so.
+2. Header is `<type>: <subject>`, or `<type>!: <subject>` for a breaking
+   change. **No scope, ever.**
+3. Use only the standard 11 types below. No invented prefixes: benchmark
+   baselines are `chore` with the numbers in the body; filename prefixes
+   like `install.sh:` are dead.
+4. Subject: English, imperative, lowercase after the colon except
+   proper nouns and code identifiers, ≤50 characters including the type
+   prefix, no trailing period. Use a concrete verb + object; add purpose
+   or result when it fits. Never use vague words (update, improve, misc,
+   wip, various changes, fix bug, address feedback).
+5. Body is mandatory on every commit. Wrap at 72 columns. Plain English:
+   expand abbreviations and internal shorthand on first use. Assume a
+   reader who knows the language and domain, not internal shorthand,
+   ticket names, or project-specific names from this change. Required
+   sections are listed plainly in the reference; optional ones are in
+   parentheses. Trivial diffs get a short plain paragraph, even for
+   feat/fix.
+6. No attribution trailers (Co-Authored-By, Signed-off-by,
+   Generated-with). The only allowed footers are `BREAKING CHANGE:`
+   (last) and, on reverts, `This reverts commit <sha>.`.
+7. Multi-concern diff → propose the split first (files per commit, each
+   with a draft subject), never an umbrella message. Every logical
+   change must appear in subject or body; invent nothing; ask when a
+   guess is needed.
+8. Output contract: when the diff is one concern and fully understood,
+   output the message only in one code block, no preamble or postscript.
+   If nothing is staged, the diff is multi-concern, or a guess is
+   needed, output only the split proposal or questions. In review mode,
+   report rule violations and a corrected draft. Never run `git commit`
+   or `git push` unless explicitly asked.
+9. Version bumps ride alone: `build: bump version to X.Y.Z`, body
+   listing what ships. Never mix a bump into another commit. Number by
+   semver — breaking major, feat minor, fix patch — unless repo tooling
+   decides; pre-1.0 follows repo convention. Tooling that generates its
+   own release commits (release-please, for example) is exempt.
 
-## Types
+## Type selector
 
-| type | pick when |
-|---|---|
-| `feat` | new user-visible capability |
-| `fix` | corrects wrong behavior |
-| `docs` | documentation only |
-| `style` | formatting only, no logic change |
-| `refactor` | restructure, behavior unchanged |
-| `perf` | faster or less memory |
-| `test` | tests only |
-| `build` | dependencies, build config, version bumps |
-| `ci` | pipeline only |
-| `chore` | housekeeping, bookkeeping, benchmark baselines |
-| `revert` | revert a commit |
-
-Version bumps have a fixed phrasing: `build: bump version to 0.2.0`.
-
-Reverts drop the original type prefix: `revert: <original subject>`
-plus a plain paragraph body and a `This reverts commit <full sha>.`
-footer last. If the revert itself breaks consumers, apply the breaking
-rules.
-
-## Body templates
-
-Read [references/templates.md](references/templates.md) before drafting
-a body; it carries the full templates and a worked example per family.
-The short version: feat is Motivation/Design/Alternatives, fix is
-Problem/Root cause/Fix/Impact, refactor and perf are Motivation/Change/
-Numbers with measured numbers required for perf, and
-docs/style/test/chore/ci/build take one plain paragraph; revert adds
-its footer to that paragraph. Parenthesized sections are optional;
-trivial diffs may use a short plain paragraph for any type. Every
-commit carries a body either way, 72-column wrapped.
+| type | pick when | reference |
+|---|---|---|
+| `feat` | new user-visible capability | [references/feat.md](references/feat.md) |
+| `fix` | corrects wrong behavior | [references/fix.md](references/fix.md) |
+| `docs` | documentation only | [references/plain.md](references/plain.md) |
+| `style` | formatting only, no logic change | [references/plain.md](references/plain.md) |
+| `refactor` | restructure, behavior unchanged | [references/refactor-perf.md](references/refactor-perf.md) |
+| `perf` | faster or less memory | [references/refactor-perf.md](references/refactor-perf.md) |
+| `test` | tests only | [references/plain.md](references/plain.md) |
+| `build` | dependencies, build config, version bumps | [references/plain.md](references/plain.md) |
+| `ci` | pipeline only | [references/plain.md](references/plain.md) |
+| `chore` | housekeeping, bookkeeping, benchmark baselines | [references/plain.md](references/plain.md) |
+| `revert` | revert a commit | [references/revert.md](references/revert.md) |
 
 ## Breaking changes
 
 Anything forcing consumers to act (removed or renamed public API,
-changed default, config schema change, raised minimum supported
-runtime or dependency version): put `!` after the type AND a
-`BREAKING CHANGE:` footer last, saying what breaks and how to migrate.
-Put both on the commit that introduces the change, never on the
-version bump commit. Both, not one — major version bumps depend on it.
-Never decorate a safe change with `!`.
+changed default, config schema change, raised minimum supported runtime
+or dependency version): put `!` after the type AND a `BREAKING CHANGE:`
+footer last, saying what breaks and how to migrate. Put both on the
+commit that introduces the change, never on the version bump commit.
+Both, not one — major version bumps depend on it. Never decorate a safe
+change with `!`. See
+[references/breaking.md](references/breaking.md) for a worked example.
 
 ## Changelog compatibility
 
