@@ -1,15 +1,38 @@
 # pjh-commit-style
 
-Personal commit message style for pjh456's repos. One skill: English
-only, no scope, standard conventional types, type-family body
-templates (Motivation/Design for feat, Problem/Root cause/Fix for
-fix), 72-col wrap, jargon-free, changelog-generator compatible.
+Commit message style skill for pjh456's repos. English only, no
+scope, standard conventional types, type-family body templates,
+mandatory bodies, changelog-generator compatible. The rules live in
+[SKILL.md](SKILL.md).
 
-## Install
+## Install (any machine)
+
+Agent harnesses scan `~/.agents/skills/<name>/SKILL.md`. Clone
+straight into that directory:
 
 ```sh
-ln -s ~/pjh-commit-style ~/.agents/skills/pjh-commit-style
+git clone https://github.com/pjh456/pjh-commit-style \
+  ~/.agents/skills/pjh-commit-style
 ```
+
+Already cloned it somewhere else? Symlink instead:
+
+```sh
+ln -s ~/src/pjh-commit-style ~/.agents/skills/pjh-commit-style
+```
+
+Update after editing elsewhere:
+
+```sh
+git -C ~/.agents/skills/pjh-commit-style pull
+```
+
+## Verify
+
+Stage anything in any repo and ask the agent for a commit message.
+It should come out as `<type>: <subject>`, blank line, labeled body
+(Motivation/Design for feat, Problem/Root cause/Fix for fix),
+English, no scope, wrapped at 72.
 
 ## Provenance
 
