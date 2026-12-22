@@ -6,17 +6,23 @@ full shape of each one.
 
 ## Body templates (by type family)
 
-Labeled sections, blank line between them. Drop sections that don't
-apply — but every commit still carries a body; for the untemplated
-family that means one short plain paragraph, no padding.
+Labeled sections, blank line between them. Required sections are listed
+plainly; optional ones are in parentheses and may be dropped. Every
+commit still carries a body; the untemplated family uses one short plain
+paragraph, no padding. Trivial diffs may use a short plain paragraph for
+any type, even feat/fix.
 
 **feat** — Motivation → Design → (Alternatives)
+
+Required: Motivation, Design. Optional: Alternatives.
 
 - `Motivation:` the user-facing need or scenario, one or two sentences
 - `Design:` API shape and key decisions
 - `Alternatives:` what was rejected and why (optional)
 
 **fix** — Problem → Root cause → Fix → (Impact)
+
+Required: Problem, Root cause, Fix. Optional: Impact.
 
 - `Problem:` symptom, from the caller's point of view
 - `Root cause:` the layer invisible in the diff
@@ -25,12 +31,17 @@ family that means one short plain paragraph, no padding.
 
 **refactor / perf** — Motivation → Change → (Numbers)
 
-- `Motivation:` the pressure; perf must carry measured numbers
-- `Change:` the new shape; behavior stays the same
-- `Numbers:` before → after (perf only)
+Required: Motivation, Change. Numbers is required for perf and optional
+for refactor when a measurement is the point.
 
-**docs / test / chore / ci / build / revert** — one plain paragraph
-always, no template: what changed and why, in plain English.
+- `Motivation:` the pressure that drove the change
+- `Change:` the new shape; behavior stays the same
+- `Numbers:` measured before → after (perf requires it)
+
+**docs / style / test / chore / ci / build / revert** — one plain
+paragraph always, no template: what changed and why, in plain English.
+Revert adds the `This reverts commit <full sha>.` footer after a blank
+line.
 
 ## Examples
 
@@ -54,10 +65,22 @@ and got OOM-killed on 16G hosts. Pin the pool at 8: full runs now
 finish instead of dying; single-crate runs are unaffected.
 ```
 
-Trivial fix:
+Revert — plain paragraph plus footer:
 
 ```
-fix: add ostream include to test_tokenizer for MSVC
+revert: add JSON path lookup with typed errors
+
+The typed lookup landed before callers migrated their Option matches,
+so every absent path started returning an error at startup. Restore
+the previous Option behavior until the migration lands.
+
+This reverts commit 4f2a9c1e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a39.
+```
+
+Trivial fix — plain paragraph exception:
+
+```
+fix: include ostream in tokenizer test for MSVC
 
 MSVC no longer pulls <ostream> in transitively through the test
 header chain, so doctest stringification failed to compile. Add

@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
-Agent skill that writes commit messages in pjh456's style: English-only imperative subject under 50 characters, no scope, the standard 11 conventional types, and a mandatory body wrapped at 72 columns that follows the template for the commit's type. Full rules in [SKILL.md](SKILL.md); the body templates and their examples in [references/templates.md](references/templates.md).
+Agent skill that writes commit messages in pjh456's style: English-only imperative subject of at most 50 characters including the type prefix, no scope, the standard 11 conventional types, and a mandatory body wrapped at 72 columns that follows the template for the commit's type. Full rules in [SKILL.md](SKILL.md); the body templates and their examples in [references/templates.md](references/templates.md).
 
 ## Install
 
@@ -22,7 +22,7 @@ Update later with `npx skills update`.
 
 ## Examples
 
-One per template family. The output is a single code block with the message and nothing else.
+One per template family. The output is a single code block with the message and nothing else, unless the diff needs splitting or a question.
 
 feat — Motivation, Design, optional Alternatives:
 
@@ -70,7 +70,7 @@ single cache; parse order and results are unchanged.
 Numbers: cold start 1.9s → 0.4s on a 16G host with 12 shards.
 ```
 
-plain family (docs / test / chore / ci / build / revert) — one short paragraph:
+plain family (docs / style / test / chore / ci / build / revert) — one short paragraph:
 
 ```
 chore: cap test and build parallelism at 8
