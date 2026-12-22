@@ -37,21 +37,27 @@ Agent skill that writes commit messages in pjh456's style.
   - [references/breaking.md](references/breaking.md) — breaking change
     example
 
-## Install
+## Installation
 
-Current directory:
+Use the skills CLI to install and manage the skill.
+
+Install in the current directory:
 
 ```sh
 npx skills add pjh456/pjh-commit-style
 ```
 
-Global, via `-g`:
+Install globally with `-g`:
 
 ```sh
 npx skills add pjh456/pjh-commit-style -g
 ```
 
-Update later with `npx skills update`.
+Update it later with:
+
+```sh
+npx skills update
+```
 
 ## Examples
 
