@@ -14,8 +14,8 @@ repo gets the same treatment.
 1. Read the full staged diff (`git diff --cached`) before writing one
    word. Never write from filenames or memory — filenames say where,
    not what or why. Nothing staged → say so.
-2. `<type>: <subject>` + blank line + optional body + blank line +
-   optional footers. **No scope, ever.**
+2. `<type>: <subject>` + blank line + body + blank line + optional
+   footers. **No scope, ever.**
 3. type: the standard 11 only (table below). Self-invented prefixes are
    banned — benchmark/baseline work goes to `chore` with the numbers in
    the body; no filename pseudo-prefixes (`install.sh: ...` is dead).
@@ -26,8 +26,9 @@ repo gets the same treatment.
    fix bug / address feedback. Land on a concrete object
    (`update deps` → `bump axios 1.6 to 1.7`).
 6. No trailers: no Co-Authored-By, no Generated-with.
-7. Body: only when the diff is non-trivial (templates below). 72-column
-   hard wrap. Plain English — expand internal shorthand on first use,
+7. Body: **mandatory on every commit** (templates below). Trivial
+   diffs get a short one-or-two-sentence body — present, not padded.
+   72-column hard wrap. Plain English — expand internal shorthand on first use,
    max three internal terms per sentence. Reader assumption: someone
    joining the repo in six months, who knows none of your jargon.
 8. Multi-concern diff → propose the split first (which files go in
@@ -60,7 +61,8 @@ Version bumps have a fixed phrasing: `build: bump version to 0.2.0`.
 ## Body templates (by type family)
 
 Labeled sections, blank line between them. Drop sections that don't
-apply; simple self-evident diffs skip the body entirely — don't pad.
+apply — but every commit still carries a body; for the untemplated
+family that means one short plain paragraph, no padding.
 
 **feat** — Motivation → Design → (Alternatives)
 
@@ -81,8 +83,8 @@ apply; simple self-evident diffs skip the body entirely — don't pad.
 - `Change:` the new shape; behavior stays the same
 - `Numbers:` before → after (perf only)
 
-**docs / test / chore / ci / build** — no body by default; if needed,
-one plain paragraph, no template.
+**docs / test / chore / ci / build / revert** — one plain paragraph
+always, no template: what changed and why, in plain English.
 
 ## Breaking changes
 
@@ -94,12 +96,34 @@ Never decorate a safe change with `!`.
 
 ## Examples
 
-Trivial diffs, single line:
+Version bump — short body, no template needed:
 
 ```
 build: bump version to 0.2.0
+
+Release 0.2.0: JSON Merge Patch (RFC 7386), streaming items
+iteration, and Result-returning path access since 0.1.0. No
+behavior change for existing call sites.
+```
+
+Hygiene chore:
+
+```
 chore: cap test and build parallelism at 8
+
+Unbounded fan-out peaked at 14G resident during full test262 runs
+and got OOM-killed on 16G hosts. Pin the pool at 8: full runs now
+finish instead of dying; single-crate runs are unaffected.
+```
+
+Trivial fix:
+
+```
 fix: add ostream include to test_tokenizer for MSVC
+
+MSVC no longer pulls <ostream> in transitively through the test
+header chain, so doctest stringification failed to compile. Add
+the direct include; no behavior change.
 ```
 
 fix with body:

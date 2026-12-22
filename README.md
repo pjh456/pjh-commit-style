@@ -23,5 +23,6 @@ Key rulings (pj456, 2026-12):
 - no scope, ever
 - all-English messages regardless of repo language
 - standard 11 types, `bench` folded into `chore`
+- body mandatory on every commit — no single-line commits
 - body templates by type family, 72-col hard wrap, no bullets
 - OxideJS-era dense jargon prose is explicitly deprecated
