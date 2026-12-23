@@ -77,12 +77,12 @@ type; do not load every reference.
   - `BREAKING CHANGE: <what breaks and how to migrate>`.
 
   The footer block is separated from the body by one blank line. Order
-  inside it: revert line first, issue references next,
-  `BREAKING CHANGE:` last. Only `BREAKING CHANGE:` may continue onto
-  following lines. `!` and the `BREAKING CHANGE:` footer both appear on
-  every breaking change and on no safe change. A repository-mandated
-  DCO `Signed-off-by` trailer is the one exception; when present it
-  goes last, after `BREAKING CHANGE:`.
+  inside it: revert line first, issue references next, then
+  `BREAKING CHANGE:`, and a DCO sign-off last when present. Only
+  `BREAKING CHANGE:` may continue onto following lines. `!` and the
+  `BREAKING CHANGE:` footer both appear on every breaking change and on
+  no safe change. A repository-mandated DCO `Signed-off-by` trailer is
+  the one exception.
 - **H7 — Concerns.** A concern is one behavior change with one root
   cause, subsystem, and outcome; tests and docs covering that change
   stay in the commit. Separate `test:` or `docs:` commits are for
