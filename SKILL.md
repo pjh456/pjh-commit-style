@@ -36,10 +36,11 @@ type; do not load every reference.
    baselines are `chore` with the numbers in the body; filename prefixes
    like `install.sh:` are dead.
 4. Subject: English, imperative, lowercase after the colon except
-   proper nouns and code identifiers, ≤50 characters including the type
-   prefix, no trailing period. Use a concrete verb + object; add purpose
-   or result when it fits. Never use vague words (update, improve, misc,
-   wip, various changes, fix bug, address feedback).
+   proper nouns and code identifiers, no trailing period. The whole
+   first line — type, `!` when present, colon, and subject — is ≤50
+   characters. Use a concrete verb + object; add purpose or result when
+   it fits. Never use vague subject words, case-insensitive (update,
+   improve, misc, wip, various changes, fix bug, address feedback).
 5. Body is mandatory on every commit. Wrap at 72 columns. It must say
    what changed and why; never just restate the subject. Plain English:
    expand abbreviations and internal shorthand on first use. Assume a
@@ -49,9 +50,11 @@ type; do not load every reference.
    marked `Optional`. A trivial diff — one local change with no design
    decision — gets a short plain paragraph, even for feat, fix,
    refactor, or perf.
-6. No attribution trailers (Co-Authored-By, Signed-off-by,
-   Generated-with). The only allowed footers are `BREAKING CHANGE:`
-   (last) and, on reverts, `This reverts commit <sha>.`.
+6. No attribution or tool trailers (Co-Authored-By, Signed-off-by,
+   Generated-with, or similar). The only allowed footers are
+   `BREAKING CHANGE:` and, on reverts, `This reverts commit <sha>.`.
+   They form one footer block: the revert line first, `BREAKING CHANGE:`
+   last.
 7. Multi-concern diff → propose the split first, never an umbrella
    message. Tests and docs that cover the same change stay in that
    commit; separate `test:` or `docs:` commits are for standalone
@@ -64,12 +67,13 @@ type; do not load every reference.
    output the message only in one code block, no preamble or postscript.
    If nothing is staged, output only a short statement that nothing is
    staged. If the diff is multi-concern, output only the split proposal.
-   If a guess is needed, output only questions. In review mode, report
-   rule violations and a corrected draft. Never run a mutating git
-   command (add, commit, amend, reset, stash, push) unless explicitly
-   asked. When explicitly asked to commit, stage nothing on your own,
-   pass the message with `git commit -F -` (or a file), and report the
-   resulting hash and subject.
+   If a guess is needed, output only questions. In review mode, list
+   each rule violation, then output the corrected message in one code
+   block. Never run a mutating git command (add, commit, amend, reset,
+   stash, push) unless explicitly asked. When explicitly asked to
+   commit, stage nothing on your own, pass the message with
+   `git commit -F -` (or a file), and report the resulting hash and
+   subject.
 9. Version bumps ride alone: `build: bump version to X.Y.Z`, body
    listing what ships. Never mix a bump into another commit. Number by
    semver — breaking major, feat minor, fix patch — unless repo tooling
@@ -77,6 +81,10 @@ type; do not load every reference.
    treats breaking and feat as minor and fix as patch. Tooling that
    generates its own release commits (release-please, for example) is
    exempt.
+
+Repository contribution rules (DCO sign-off, release tooling, protected
+branches) override this style; ask before proceeding when they collide
+with a hard rule.
 
 ## Self-check
 
