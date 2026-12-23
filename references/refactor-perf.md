@@ -12,7 +12,8 @@ for refactor when a measurement is the point.
 - `Change:` the new shape; behavior stays the same
 - `Numbers:` measured before → after (perf requires it)
 
-Trivial diffs may use a short plain paragraph instead of the template.
+Trivial diffs use a short plain paragraph instead of the template, as
+defined in [../SKILL.md](../SKILL.md).
 
 ## Example
 

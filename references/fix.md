@@ -11,7 +11,8 @@ Required: Problem, Root cause, Fix. Optional: Impact.
 - `Fix:` what changed and why this route
 - `Impact:` who is affected, migration needed (optional)
 
-Trivial fixes may use a short plain paragraph instead of the template.
+Trivial fixes use a short plain paragraph instead of the template, as
+defined in [../SKILL.md](../SKILL.md).
 
 ## Examples
 
