@@ -10,26 +10,34 @@ type; do not load every reference.
 
 ## Workflow
 
-1. **Pick the mode.** Author mode: write a message or make a commit.
-   Review mode: review an existing message or commit.
-2. **Read the input before writing one word.** Author mode: read the
-   full staged diff (`git diff --cached`); nothing staged → say so,
-   suggest `git add` (or ask permission to stage), and stop. Review
-   mode: read the given message and its diff, or `git show <sha>`; with
-   no diff, run message-only checks and state which diff-dependent
-   checks were skipped.
-3. **Check concerns (H7).** Multi-concern diff → output only the split
-   proposal and stop.
-4. **Pick the type** from the selector, read only that reference, plus
-   `references/breaking.md` when a breaking change applies.
-5. **Draft** header, body, and allowed footers.
-6. **Run the self-check.** If any check fails, fix and rerun until
-   clean, then follow the output contract (H8).
+1. **Pick the mode.** Draft: write a message. Commit: write the message
+   and make the commit when explicitly asked. Review: review an existing
+   message or commit.
+2. **Check repository rules.** Read applicable contribution rules,
+   commit hooks, DCO sign-off requirements, and release tooling before
+   drafting. They override this style; ask before proceeding when a
+   rule other than DCO sign-off collides with a hard rule.
+3. **Read the input.** Draft and Commit: read the full staged diff
+   (`git diff --cached`); nothing staged -> say so, suggest `git add`
+   (or ask permission to stage), and stop. Review: read the given
+   message and its diff, or `git show <sha>`; with no diff, run
+   message-only checks and state which diff-dependent checks were
+   skipped.
+4. **Check concerns (H7).** Multi-concern diff -> output only the split
+   proposal and stop; if a guess is needed to identify concerns, ask
+   first.
+5. **Draft.** Pick the type from the selector, read only that reference
+   plus `references/breaking.md` when a breaking change applies, then
+   draft header, body, and allowed footers.
+6. **Self-check.** Fix any failure and rerun until clean. Run
+   [scripts/check-commit.sh](scripts/check-commit.sh) on the drafted
+   message when a shell is available, then follow the output contract
+   (H8).
 
 ## Hard rules
 
 - **H1 — Read before writing.** Read the input defined in Workflow step
-  2 before writing one word. Never draft from filenames or memory.
+  3 before writing one word. Never draft from filenames or memory.
 - **H2 — Header shape.** `<type>: <subject>`, or `<type>!: <subject>`
   for a breaking change. **No scope, ever.** The whole first line —
   type, `!` when present, colon, and subject — is ≤50 characters.
@@ -39,23 +47,27 @@ type; do not load every reference.
 - **H4 — Subject.** English, imperative, lowercase after the colon
   except proper nouns and code identifiers, no trailing period. Use a
   concrete verb + object; add purpose or result when it fits. Banned
-  vague subject words match as whole words, case-insensitive, even
-  when followed by a concrete object: `update`, `improve`, `misc`,
-  `wip`, `various changes`, `fix bug`, `address feedback`, `handle`,
-  `support`, `clean up`, `tweak`, `allow`. The list is not exhaustive:
-  a subject that only names a generic action fails the concrete
-  verb + object rule.
-- **H5 — Body.** Mandatory on every commit. Wrap at 72 columns. It must
-  say what changed and why; never just restate the subject. Plain
-  English: expand abbreviations and internal shorthand on first use.
-  Assume a reader who knows the language and domain, not internal
-  shorthand, ticket names, or project-specific names from this change.
-  Write every message as public changelog text. Required sections are
-  listed plainly in the reference; optional ones are marked `Optional`.
-  A trivial diff — a single hunk, one local change, no public interface
-  change, no design trade-off — gets one short plain paragraph instead
-  of required sections. The trivial exception covers `feat`, `fix`, and
-  `refactor`, never `perf`.
+  vague subject wording matches whole words or common inflections,
+  case-insensitive, even when followed by a concrete object: `update`,
+  `improve`, `misc`, `wip`, `various changes`, `fix bug`,
+  `address feedback`, `handle`, `clean up`, `tweak`. The list is not
+  exhaustive: a subject that only names a generic action fails the
+  concrete verb + object rule.
+- **H5 — Body.** Mandatory on every commit. Wrap every line at 72
+  columns; separate paragraphs with one blank line, never consecutive
+  blank lines. It must say what changed and why; never just restate the
+  subject. Plain English: expand nonstandard abbreviations and internal
+  shorthand on first use; common acronyms and established domain terms
+  may stay. Assume a reader who knows the language and domain, not
+  internal shorthand, ticket names, or project-specific names from this
+  change. Write every message as public changelog text. Required
+  sections are listed plainly in the reference; optional ones are
+  marked `Optional`. A trivial diff — a single hunk, one local change,
+  no public interface change, no design trade-off — gets one short
+  plain paragraph instead of required sections. The trivial exception
+  covers `feat`, `fix`, and `refactor`, never `perf`. Plain types
+  (`docs`, `style`, `test`, `build`, `ci`, `chore`, `revert`) always
+  use one plain paragraph with no labeled sections.
 - **H6 — Footers.** No attribution or tool trailers (`Co-Authored-By`,
   `Signed-off-by`, `Generated-with`, or similar). The only allowed
   footers are:
@@ -66,8 +78,11 @@ type; do not load every reference.
 
   The footer block is separated from the body by one blank line. Order
   inside it: revert line first, issue references next,
-  `BREAKING CHANGE:` last. `!` and the `BREAKING CHANGE:` footer both
-  appear on every breaking change and on no safe change.
+  `BREAKING CHANGE:` last. Only `BREAKING CHANGE:` may continue onto
+  following lines. `!` and the `BREAKING CHANGE:` footer both appear on
+  every breaking change and on no safe change. A repository-mandated
+  DCO `Signed-off-by` trailer is the one exception; when present it
+  goes last, after `BREAKING CHANGE:`.
 - **H7 — Concerns.** A concern is one behavior change with one root
   cause, subsystem, and outcome; tests and docs covering that change
   stay in the commit. Separate `test:` or `docs:` commits are for
@@ -80,62 +95,69 @@ type; do not load every reference.
   subject obeying H4, followed by an em dash and the files or hunks it
   covers.
 - **H8 — Output contract.**
-  - Author, one concern: the message only, in one code block, no
+  - Draft, one concern: the message only, in one code block, no
     preamble or postscript.
+  - Commit, one concern: the message in one code block, then one final
+    line with the resulting hash and subject; on failure report the
+    failure only.
   - Nothing staged: only a short statement that nothing is staged,
-    with the staging suggestion from Workflow step 2.
+    with the staging suggestion from Workflow step 3.
   - Multi-concern: only the split proposal.
   - A guess is needed: only the questions.
   - Review, violations found: list each rule violation, then the
-    corrected message in one code block.
+    corrected message in one code block; with no diff, include which
+    diff-dependent checks were skipped.
   - Review, no violations: only a short statement that there are no
-    violations.
+    violations; with no diff, include which diff-dependent checks were
+    skipped.
   - Review, multi-concern: only the split proposal.
 
   Never run a mutating git command (`add`, `commit`, `amend`, `reset`,
-  `stash`, `push`) unless explicitly asked. When explicitly asked to
-  commit, stage nothing on your own, pass the message with
-  `git commit -F -` (or a file), then output the message in one code
-  block and one final line with the resulting hash and subject.
+  `stash`, `push`) unless explicitly asked. In Commit mode when nothing
+  is staged, ask permission before running `git add`; once authorized,
+  stage only the files or hunks the message covers, pass the message
+  with `git commit -F -` (or a file), then report per this contract.
 - **H9 — Version bumps.** Bumps ride alone: `build: bump version to
   X.Y.Z`, with a body listing what ships. Number by semver — breaking
-  major, feat minor, fix patch — unless repo tooling decides. Pre-1.0
-  follows repo convention or, when none exists, treats breaking and
-  feat as minor and fix as patch. Tooling that generates its own
-  release commits (release-please, for example) is exempt.
-
-Repository contribution rules (DCO sign-off, release tooling, protected
-branches) override this style. DCO `Signed-off-by` is the one explicit
-exception to H6; ask before proceeding when any other repository rule
-collides with a hard rule.
+  major, feat minor, fix and perf patch — unless repo tooling decides;
+  other types do not bump the version. Pre-1.0 follows repo convention
+  or, when none exists, treats breaking and feat as minor and fix and
+  perf as patch. Tooling that generates its own release commits
+  (release-please, for example) is exempt.
 
 ## Self-check
 
-Run before every output; fix and rerun on any failure. H7 content checks
-are manual; the rest are also checked by
-[scripts/check-commit.sh](scripts/check-commit.sh) when a shell is
-available (run it on the drafted message).
+Run before every output; fix and rerun on any failure. `[script]` items
+are checked by [scripts/check-commit.sh](scripts/check-commit.sh) when a
+shell is available; `[manual]` items need judgment. Run the script on
+the drafted message and fix every failure.
 
-- [H2/H3/H4] Header matches
+- [H2/H3/H4 script] Header matches
   `^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(!)?: .+$`;
-  no scope; first line ≤50 characters; lowercase after the colon
-  except proper nouns and code identifiers; no trailing period;
-  concrete verb + object; no banned vague words.
-- [H5] Body exists and is not the subject restated; says what changed
-  and why; abbreviations expanded; body and footer lines ≤72
-  characters; required sections present in template order, optional
-  only when useful — or, for a valid trivial diff (not `perf`), one
-  short plain paragraph.
-- [H6] Footer block follows one blank line; only allowed footers; order
-  revert → issue refs → `BREAKING CHANGE:`; `!` and `BREAKING CHANGE:`
-  appear together only on breaking changes; no attribution trailer
-  except repo-mandated DCO sign-off.
-- [H7] One concern; every logical change appears; no invented facts;
-  split proposal uses the H7 numbered-list format.
-- [H8] Output matches the mode's contract; no mutating git command ran
-  unless explicitly asked.
-- [H9] Version bump is alone, uses the fixed subject, lists what ships,
-  and follows the semver rules.
+  no scope; first line ≤50 characters; no trailing period; no banned
+  vague wording, including common inflections.
+- [H2/H3/H4 manual] English; lowercase after the colon except proper
+  nouns and code identifiers; concrete verb + object.
+- [H5 script] Body exists; every line ≤72 characters; single blank line
+  spacing; required sections present in template order, optional only
+  when useful — or one plain paragraph for a valid trivial diff (not
+  `perf`) or the plain family; `Numbers` present on `perf`; plain types
+  have no labeled sections.
+- [H5 manual] Body says what changed and why, not the subject restated;
+  nonstandard abbreviations expanded; trivial-diff criteria hold.
+- [H6 script] Footer block separated by one blank line; only allowed
+  footers; order revert → issue refs → `BREAKING CHANGE:` → DCO
+  sign-off; `!` and `BREAKING CHANGE:` appear together only on breaking
+  changes; full revert hash; no attribution trailer except DCO
+  sign-off with `--dco`.
+- [H6 manual] `--dco` is used only when the repository mandates DCO
+  sign-off.
+- [H7 manual] One concern; every logical change appears; no invented
+  facts; split proposal uses the H7 numbered-list format.
+- [H8 manual] Output matches the mode's contract; no mutating git
+  command ran unless explicitly asked.
+- [H9 script/manual] Bump subject format is checked by script; ride-alone
+  rule, shipping list, and semver choice are manual.
 
 ## Type selector
 
@@ -158,8 +180,9 @@ available (run it on the drafted message).
 Anything forcing consumers to act (removed or renamed public API,
 changed default, config schema change, raised minimum supported runtime
 or dependency version): put `!` after the type and a `BREAKING CHANGE:`
-footer last, saying what breaks and how to migrate. Put both on the
-commit that introduces the change, never on the version bump commit.
+footer after issue references (last unless a DCO sign-off follows),
+saying what breaks and how to migrate. Put both on the commit that
+introduces the change, never on the version bump commit.
 Both, not one — major version bumps depend on it. Never decorate a safe
 change with `!`. See [references/breaking.md](references/breaking.md)
 for a worked example.
