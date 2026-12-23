@@ -82,6 +82,8 @@ scripts/check-commit.sh [--dco] path/to/message.txt  # or pipe on stdin
 bash tests/test-check-commit.sh
 ```
 
+The checker requires Bash 3.2 or newer.
+
 See [SKILL.md](SKILL.md) for the full rules and `references/` for
 per-type examples.
 

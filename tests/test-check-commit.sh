@@ -317,6 +317,33 @@ Add the steps maintainers run before tagging.
 Signed-off-by: Jane Doe <jane@example.com>
 '
 
+expect_fail "sign-off must come after other footers" "footer order must be" '
+docs: document release checklist
+
+Add the steps maintainers run before tagging.
+
+Signed-off-by: Jane Doe <jane@example.com>
+Closes #7
+' --dco
+
+expect_fail "duplicate section is rejected" "duplicate section: Design" '
+feat: add cache directory flag
+
+Motivation: concurrent runs collided in the shared default directory.
+
+Design: read the cache root from --cache-dir or CACHE_DIR.
+
+Design: fail at startup when neither is set.
+'
+
+expect_fail "unknown section is rejected" "section 'Summary' is not valid" '
+feat: add cache directory flag
+
+Motivation: concurrent runs collided in the shared default directory.
+
+Summary: read the cache root from --cache-dir or CACHE_DIR.
+'
+
 expect_fail "issue footer rejects trailing prose" "unexpected line in footer block" '
 fix: preserve config order on reload
 

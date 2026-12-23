@@ -38,9 +38,16 @@ if [[ -z "${input//[[:space:]]/}" ]]; then
   exit 1
 fi
 
-mapfile -t lines <<< "$input"
-while ((${#lines[@]} > 0)) && [[ -z "${lines[-1]}" ]]; do
-  unset 'lines[-1]'
+lines=()
+while IFS= read -r line || [[ -n $line ]]; do
+  lines+=("$line")
+done <<< "$input"
+while ((${#lines[@]} > 0)); do
+  last_idx=$((${#lines[@]} - 1))
+  if [[ -n ${lines[$last_idx]} ]]; then
+    break
+  fi
+  unset "lines[$last_idx]"
 done
 
 errors=()
@@ -233,9 +240,9 @@ fi
 found_sections=()
 for ((i = 2; i <= body_end; i++)); do
   line=${lines[i]:-}
-  if [[ $line =~ ^(Motivation|Design|Alternatives|Problem|Root\ cause|Fix|Impact|Change|Numbers):(.*)$ ]]; then
+  if [[ $line =~ ^([A-Z][A-Za-z0-9-]*( [A-Za-z0-9-]+)?):(.*)$ ]]; then
     label=${BASH_REMATCH[1]}
-    rest=${BASH_REMATCH[2]}
+    rest=${BASH_REMATCH[3]}
     if [[ -z "${rest//[[:space:]]/}" ]]; then
       add_error "section '$label' has no text on its line"
     fi
@@ -267,14 +274,14 @@ else
   esac
 
   if ((${#allowed[@]} > 0)); then
-    declare -A seen=()
+    seen_labels="|"
     prev=-1
     for label in "${found_sections[@]}"; do
-      if [[ -n ${seen["$label"]:-} ]]; then
+      if [[ $seen_labels == *"|$label|"* ]]; then
         add_error "duplicate section: $label"
         continue
       fi
-      seen["$label"]=1
+      seen_labels+="|$label|"
       idx=-1
       for ((j = 0; j < ${#allowed[@]}; j++)); do
         if [[ ${allowed[j]} == "$label" ]]; then
@@ -292,7 +299,7 @@ else
       prev=$idx
     done
     for req in "${required[@]}"; do
-      if [[ -z ${seen["$req"]:-} ]]; then
+      if [[ $seen_labels != *"|$req|"* ]]; then
         add_error "$type message is missing required section: $req"
       fi
     done
@@ -301,7 +308,7 @@ fi
 
 # Attribution/tool trailers anywhere in the message.
 for ((i = 1; i < n; i++)); do
-  lower=${lines[i],,}
+  lower=$(printf '%s' "${lines[i]}" | tr '[:upper:]' '[:lower:]')
   if [[ $lower =~ ^(co-authored-by|generated-with|generated-by): ]]; then
     add_error "attribution or tool trailer is not allowed: ${lines[i]}"
   elif [[ $lower =~ ^signed-off-by: ]]; then
