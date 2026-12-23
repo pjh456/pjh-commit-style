@@ -8,25 +8,26 @@ is no need to name the skill.
 
 ## Features
 
-- English-only imperative header, whole first line at most 50
-  characters; no scope, no trailing period.
-- Standard 11 conventional types only; invented prefixes are rejected.
-- Mandatory body wrapped at 72 columns, with template bodies for feat,
-  fix, refactor, and perf; plain paragraphs for docs, style, test,
-  chore, ci, build, and revert.
-- Breaking changes use both `!` and a `BREAKING CHANGE:` footer;
-  reverts carry a `This reverts commit <sha>.` footer, ordered before
-  any breaking footer.
-- Explicit workflow and self-check, with split proposals for
-  multi-concern diffs and tests/docs kept with the change they cover.
+- English-only conventional header, whole first line at most 50
+  characters, no scope, no trailing period; fixed 11 types; concrete
+  imperative subject without vague words.
+- Mandatory body wrapped at 72 columns: templates for feat, fix,
+  refactor/perf; plain paragraph for docs, style, test, chore, ci,
+  build, revert, and valid trivial diffs (perf excluded).
+- Breaking changes use both `!` and a `BREAKING CHANGE:` footer; the
+  only other allowed footers are revert lines and `Closes`/`Fixes`/
+  `Refs` issue references, with `BREAKING CHANGE:` always last.
+- Explicit workflow, fixed output contracts for author/review/commit
+  modes, split proposals for multi-concern diffs, and a self-check
+  mapped to hard rules H1–H9.
 - Version bumps ride alone as `build: bump version to X.Y.Z`.
 - Changelog-generator compatible with conventional-changelog and
   release-please.
 
 ## Structure
 
-- [SKILL.md](SKILL.md) — workflow, universal hard rules, self-check,
-  type selector, and reference index; always loaded.
+- [SKILL.md](SKILL.md) — workflow, hard rules H1–H9, self-check, type
+  selector, and reference index; always loaded.
 - `references/` — per-type templates and worked examples, loaded only
   for the selected type:
   - [references/feat.md](references/feat.md) — feat template and example
@@ -40,6 +41,9 @@ is no need to name the skill.
     and footer
   - [references/breaking.md](references/breaking.md) — breaking change
     worked example
+- [scripts/check-commit.sh](scripts/check-commit.sh) — optional
+  deterministic format check (header regex, line widths, footer order,
+  banned words).
 
 ## Installation
 
@@ -63,34 +67,14 @@ Update it later with:
 npx skills update
 ```
 
-## Examples
+## Usage
 
-### feat — Motivation, Design
-
-```
-feat: add JSON path lookup with typed errors
-
-Motivation: callers had no way to tell an absent path from a
-wrong-typed one; both collapsed into None and silently fell back
-to defaults.
-
-Design: find() returns Result<Value, LookupError>, where
-LookupError distinguishes NotFound from TypeMismatch and carries
-the failing segment. The existing get() stays as an Option facade
-for call sites that do not care about the distinction.
+```sh
+scripts/check-commit.sh path/to/message.txt   # or pipe the message on stdin
 ```
 
-### Plain family — one short paragraph
-
-```
-chore: cap test and build parallelism at 8
-
-Unbounded fan-out peaked at 14G resident during full test262 runs
-and got OOM-killed on 16G hosts. Pin the pool at 8: full runs now
-finish instead of dying; single-crate runs are unaffected.
-```
-
-More per-type examples are in `references/`.
+See [SKILL.md](SKILL.md) for the full rules and `references/` for
+per-type examples.
 
 ## License
 
