@@ -33,9 +33,10 @@ type; do not load every reference.
    Generated-with). The only allowed footers are `BREAKING CHANGE:`
    (last) and, on reverts, `This reverts commit <sha>.`.
 7. Multi-concern diff → propose the split first (files per commit, each
-   with a draft subject), never an umbrella message. Every logical
-   change must appear in subject or body; invent nothing; ask when a
-   guess is needed.
+   with a draft subject), never an umbrella message. Split by domain,
+   not type: two fixes touching different subsystems are two commits
+   even though both are `fix`. Every logical change must appear in
+   subject or body; invent nothing; ask when a guess is needed.
 8. Output contract: when the diff is one concern and fully understood,
    output the message only in one code block, no preamble or postscript.
    If nothing is staged, the diff is multi-concern, or a guess is
