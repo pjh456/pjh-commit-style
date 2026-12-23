@@ -13,15 +13,15 @@ Optional: `Impact`.
 - `Fix:` what changed and why this route
 - `Impact:` who is affected, migration needed
 
-A trivial fix (single hunk, no public interface change, no design
-trade-off) uses one short plain paragraph instead of labeled sections.
+A valid trivial diff ([../SKILL.md](../SKILL.md), H5) uses one short
+plain paragraph instead of labeled sections.
 
 ## Examples
 
 Full template:
 
 ```
-fix: gc-root the lexical environment mirror
+fix: keep eval-leaked block names alive
 
 Problem: block function names leaked into the caller's lexical
 environment through direct eval, colliding with the caller's
@@ -30,8 +30,8 @@ existing const bindings.
 Root cause: the mirror shared the caller's binding table instead of
 snapshotting it, so leaked names resolved against the wrong scope.
 
-Fix: snapshot leaked block function names into the mirror and
-register them as GC roots, so they survive until eval returns.
+Fix: snapshot leaked block function names into the mirror and register
+them as garbage-collection roots so they survive until eval returns.
 ```
 
 Trivial fix — plain paragraph exception:

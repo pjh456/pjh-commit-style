@@ -20,10 +20,10 @@ The trivial-diff exception ([../SKILL.md](../SKILL.md), H5) applies to
 ## Example
 
 ```
-perf: load vocab shards concurrently at startup
+perf: load vocabulary shards concurrently
 
-Motivation: cold start read 12 vocab shards one file at a time and
-spent 1.9s in load_vocabs before the first token; every CLI
+Motivation: cold start read 12 vocabulary shards one file at a time
+and spent 1.9s loading vocabulary before the first token; every CLI
 invocation paid for it.
 
 Change: shard loads run on a fixed pool of 8 workers behind a

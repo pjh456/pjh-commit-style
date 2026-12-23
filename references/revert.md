@@ -6,9 +6,8 @@ A revert restores the behavior before an earlier commit.
 
 Drop the original type prefix and keep the rest of the original subject:
 `revert: <original subject>`. If the revert itself breaks consumers,
-apply the breaking rules in [../SKILL.md](../SKILL.md) and
-[breaking.md](breaking.md): the revert footer comes first in the
-footer block and `BREAKING CHANGE:` stays last.
+apply the breaking rules in [breaking.md](breaking.md) and the footer
+order in [../SKILL.md](../SKILL.md), H6.
 
 ## Body
 
@@ -19,8 +18,7 @@ returns. Then one blank line and the footer block last:
 This reverts commit <full sha>.
 ```
 
-Issue references, if any, follow the revert line; `BREAKING CHANGE:`,
-if any, stays last in the block ([../SKILL.md](../SKILL.md), H6).
+Issue references and `BREAKING CHANGE:`, if any, follow the H6 order.
 
 ## Example
 

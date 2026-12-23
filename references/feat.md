@@ -12,6 +12,9 @@ Optional: `Alternatives`.
 - `Design:` API shape and key decisions
 - `Alternatives:` what was rejected and why
 
+A valid trivial diff ([../SKILL.md](../SKILL.md), H5) may use one short
+plain paragraph instead of labeled sections.
+
 ## Example
 
 ```
