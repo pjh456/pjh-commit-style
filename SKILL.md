@@ -1,6 +1,6 @@
 ---
 name: pjh-commit-style
-description: "Write commit messages in pjh456's style — English only, no scope, standard conventional types, type-family body templates (Motivation/Design for feat, Problem/Root cause/Fix for fix), 72-col wrap, jargon-free, BREAKING CHANGE footers, changelog-generator compatible. Use when committing, writing or reviewing commit messages, or when the user asks to commit in pjh style (Chinese: 以 pjh 风格提交, 按 pjh 风格写 commit, pjh 风格提交)."
+description: "Write commit messages in pjh456's style — English only, no scope, standard conventional types, type-family body templates (Motivation/Design for feat, Problem/Root cause/Fix for fix), 72-col wrap, jargon-free, BREAKING CHANGE footers, changelog-generator compatible. Use when committing, writing or reviewing commit messages, or when the user mentions pjh style or asks for a pjh-style commit."
 ---
 
 # pjh-commit-style

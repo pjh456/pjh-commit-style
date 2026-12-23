@@ -3,8 +3,8 @@
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 Agent skill that writes commit messages in pjh456's style. Trigger it
-naturally with 以 pjh 风格提交, 按 pjh 风格写 commit, or "commit in
-pjh style"; there is no need to name the skill.
+naturally with phrases like "commit in pjh style" or "pjh style"; there
+is no need to name the skill.
 
 ## Features
 
