@@ -4,12 +4,17 @@ Corrects wrong behavior.
 
 ## Body template
 
-Required: Problem, Root cause, Fix. Optional: Impact.
+Required: `Problem`, `Root cause`, `Fix`.
+
+Optional: `Impact`.
 
 - `Problem:` symptom, from the caller's point of view
 - `Root cause:` the layer invisible in the diff
 - `Fix:` what changed and why this route
-- `Impact:` who is affected, migration needed (optional)
+- `Impact:` who is affected, migration needed
+
+A trivial fix (single hunk, no public interface change, no design
+trade-off) uses one short plain paragraph instead of labeled sections.
 
 ## Examples
 

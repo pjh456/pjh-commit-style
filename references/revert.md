@@ -13,11 +13,14 @@ footer block and `BREAKING CHANGE:` stays last.
 ## Body
 
 One short plain paragraph: why the commit is reverted and what behavior
-returns. Then a blank line and the footer block last:
+returns. Then one blank line and the footer block last:
 
 ```
 This reverts commit <full sha>.
 ```
+
+Issue references, if any, follow the revert line; `BREAKING CHANGE:`,
+if any, stays last in the block ([../SKILL.md](../SKILL.md), H6).
 
 ## Example
 

@@ -4,11 +4,13 @@ A new user-visible capability.
 
 ## Body template
 
-Required: Motivation, Design. Optional: Alternatives.
+Required: `Motivation`, `Design`.
+
+Optional: `Alternatives`.
 
 - `Motivation:` the user-facing need or scenario, one or two sentences
 - `Design:` API shape and key decisions
-- `Alternatives:` what was rejected and why (optional)
+- `Alternatives:` what was rejected and why
 
 ## Example
 

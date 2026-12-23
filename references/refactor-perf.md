@@ -5,12 +5,17 @@ memory.
 
 ## Body template
 
-Required: Motivation, Change. Numbers is required for perf and optional
-for refactor when a measurement is the point.
+Required: `Motivation`, `Change`.
+
+Optional: `Numbers` for `refactor`; required for `perf`.
 
 - `Motivation:` the pressure that drove the change
 - `Change:` the new shape; behavior stays the same
-- `Numbers:` measured before → after (perf requires it)
+- `Numbers:` measured before → after; required for `perf`, optional
+  for `refactor` when a measurement is the point
+
+The trivial-diff exception ([../SKILL.md](../SKILL.md), H5) applies to
+`refactor`; `perf` always requires `Numbers`.
 
 ## Example
 
