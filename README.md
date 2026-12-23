@@ -8,18 +8,18 @@ is no need to name the skill.
 
 ## Features
 
-- English-only conventional header, whole first line at most 50
-  characters, no scope, no trailing period; fixed 11 types; concrete
-  imperative subject without vague words.
+- Fixed conventional English header: 11 types, no scope, whole first
+  line at most 50 characters, concrete imperative subject without vague
+  wording.
 - Mandatory body wrapped at 72 columns: templates for feat, fix,
   refactor/perf; plain paragraph for docs, style, test, chore, ci,
   build, revert, and valid trivial diffs (perf excluded).
-- Breaking changes use both `!` and a `BREAKING CHANGE:` footer; the
-  only other allowed footers are revert lines and `Closes`/`Fixes`/
-  `Refs` issue references, with `BREAKING CHANGE:` always last.
-- Explicit workflow, fixed output contracts for author/review/commit
-  modes, split proposals for multi-concern diffs, and a self-check
-  mapped to hard rules H1–H9.
+- Allowed footers only: revert line, issue references, and
+  `BREAKING CHANGE:`; breaking changes use both `!` and the footer,
+  with an optional repo-mandated DCO sign-off last.
+- Explicit modes and output contracts for draft, commit, and review,
+  split proposals for multi-concern diffs, and a self-check mapped to
+  hard rules H1–H9.
 - Version bumps ride alone as `build: bump version to X.Y.Z`.
 - Changelog-generator compatible with conventional-changelog and
   release-please.
@@ -41,9 +41,17 @@ is no need to name the skill.
     and footer
   - [references/breaking.md](references/breaking.md) — breaking change
     worked example
-- [scripts/check-commit.sh](scripts/check-commit.sh) — optional
-  deterministic format check (header regex, line widths, footer order,
-  banned words).
+- [scripts/check-commit.sh](scripts/check-commit.sh) — deterministic
+  format check: header regex, line widths, blank-line spacing, banned
+  wording, required template sections, `perf` Numbers, bump wording,
+  footer format/order/full hash, and attribution trailers. Pass `--dco`
+  only for a repository that mandates a `Signed-off-by` trailer.
+- [tests/test-check-commit.sh](tests/test-check-commit.sh) — fixture
+  tests for the checker.
+
+Rules the script cannot judge — concrete verb + object, lowercase
+subject exceptions, what/why body content, and concern splitting —
+remain in the manual self-check.
 
 ## Installation
 
@@ -70,7 +78,8 @@ npx skills update
 ## Usage
 
 ```sh
-scripts/check-commit.sh path/to/message.txt   # or pipe the message on stdin
+scripts/check-commit.sh [--dco] path/to/message.txt  # or pipe on stdin
+bash tests/test-check-commit.sh
 ```
 
 See [SKILL.md](SKILL.md) for the full rules and `references/` for
