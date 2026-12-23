@@ -1,15 +1,6 @@
 # breaking changes
 
-Use for any type when a change forces consumers to act.
-
-- Put `!` after the type: `feat!:`, `fix!:`, `refactor!:`, and so on.
-- Put a `BREAKING CHANGE:` footer last, after a blank line, saying what
-  breaks and how to migrate. Wrap footer text at 72 columns.
-- Both are required on the commit that introduces the change, never on
-  the version bump commit.
-- On a breaking revert, the footer block is `This reverts commit
-  <sha>.` first, then `BREAKING CHANGE:` last.
-- Never decorate a safe change with `!`.
+Worked example only; the rules live in [../SKILL.md](../SKILL.md).
 
 ## Example
 

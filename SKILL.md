@@ -135,8 +135,7 @@ change with `!`. See
 
 ## Changelog compatibility
 
-The header and footers parse cleanly in conventional-changelog and
-release-please: `!` and `BREAKING CHANGE` drive major bumps, and each
-preset decides which types appear and whether body text is shown in
-entries. Subjects stay ≤50 chars and bodies stay jargon-free because
-the commit text may end up in the public changelog.
+Header and footers parse cleanly in conventional-changelog and
+release-please; `!` and `BREAKING CHANGE` drive major bumps, while the
+chosen preset decides which types and body text appear in entries.
+Write every message as public changelog text.

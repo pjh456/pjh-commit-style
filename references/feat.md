@@ -10,9 +10,6 @@ Required: Motivation, Design. Optional: Alternatives.
 - `Design:` API shape and key decisions
 - `Alternatives:` what was rejected and why (optional)
 
-Trivial diffs use a short plain paragraph instead of the template, as
-defined in [../SKILL.md](../SKILL.md).
-
 ## Example
 
 ```
